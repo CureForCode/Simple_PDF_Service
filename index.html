@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;">
+  <meta http-equiv="Referrer-Policy" content="no-referrer">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <title>Local PDF Workspace</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/jszip.min.js" defer></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Local-only PDF service prototype</p>
+        <h1>Upload, reorder, rotate, merge, split and download PDFs without leaving the browser.</h1>
+        <p class="hero-text">
+          Files stay in memory inside the current tab. No backend, no database, no analytics, no background upload.
+        </p>
+        <div class="hero-badges">
+          <span>Local processing only</span>
+          <span>Auto-clear after 30 minutes idle</span>
+          <span>Refresh resets the workspace</span>
+        </div>
+      </div>
+      <aside class="privacy-card">
+        <p class="privacy-title">Privacy mode</p>
+        <ul>
+          <li>PDF files are not sent to a server.</li>
+          <li>Nothing is saved to local storage or cache.</li>
+          <li>User files are removed on refresh or clear.</li>
+        </ul>
+        <a href="./privacy.html">Read the privacy notes</a>
+      </aside>
+    </header>
+
+    <main class="workspace">
+      <section class="panel panel-upload">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Step 1</p>
+            <h2>Load source PDFs</h2>
+          </div>
+          <button id="clear-all-btn" class="ghost-btn" type="button">Clear all</button>
+        </div>
+
+        <label class="dropzone" id="dropzone">
+          <input id="file-input" type="file" accept="application/pdf,.pdf" multiple>
+          <strong>Drop PDF files here</strong>
+          <span>or click to select up to 50 files, 150 MB total</span>
+        </label>
+
+        <div class="limits">
+          <span id="file-count-label">0 / 50 files</span>
+          <span id="total-size-label">0 MB / 150 MB</span>
+          <span id="page-count-label">0 pages loaded</span>
+        </div>
+
+        <p class="status" id="status-message" aria-live="polite">Workspace is empty.</p>
+      </section>
+
+      <section class="panel panel-actions">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Final Step</p>
+            <h2>Build the output PDF</h2>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button id="download-merged-btn" type="button">Download merged PDF</button>
+          <button id="split-zip-btn" type="button">Split pages to ZIP</button>
+          <button id="preview-current-btn" type="button" class="secondary-btn">Preview current PDF</button>
+        </div>
+
+        <div class="idle-box">
+          <p>Auto-clear countdown</p>
+          <strong id="idle-countdown">30:00</strong>
+          <span id="idle-warning">Any click, key press or file action resets the timer.</span>
+        </div>
+      </section>
+
+      <section class="panel panel-pages">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Step 2</p>
+            <h2>Pages workspace</h2>
+          </div>
+          <p class="hint">Drag cards to reorder pages. Rotate or delete pages one by one.</p>
+        </div>
+
+        <div id="empty-pages-state" class="empty-state">
+          Add one or more PDFs to start building the page list.
+        </div>
+        <div id="pages-list" class="pages-list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel panel-preview">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Step 3</p>
+            <h2>Browser preview</h2>
+          </div>
+          <p id="preview-label" class="hint">Select a page to preview it here.</p>
+        </div>
+
+        <div class="preview-stage">
+          <canvas id="preview-canvas"></canvas>
+          <div id="preview-placeholder" class="preview-placeholder">Preview is empty.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;">
+  <meta http-equiv="Referrer-Policy" content="no-referrer">
+  <title>Privacy Notes</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="privacy-page">
+  <main class="privacy-layout">
+    <a class="back-link" href="./index.html">Back to workspace</a>
+    <p class="eyebrow">Privacy notes</p>
+    <h1>This prototype is designed to keep PDF processing on the current device.</h1>
+    <div class="privacy-copy">
+      <p>No backend is used for PDF operations. Selected files are read by the browser, processed in memory and downloaded back to the same device.</p>
+      <p>The app does not use <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code> or analytics for user files. Refreshing the page resets the workspace.</p>
+      <p>An offline service worker can cache only the application shell files such as HTML, CSS, JS and bundled libraries. It does not cache user PDF content.</p>
+      <p>For static hosting, a strict CSP and related browser security headers are included in the project. Inline scripts are avoided so the policy can remain strict.</p>
+    </div>
+  </main>
+</body>
+</html>
